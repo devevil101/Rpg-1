@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">Aethelgard</string>
+    <string name="title_aethelgard">AETHELGARD</string>
+    <string name="subtitle_sanctuary_gate">CHRONICLES OF THE RUNE VALLEY</string>
+    <string name="gate_card_heading">Enter the 3D Realm</string>
+    <string name="gate_card_body">Explore emerald valleys, master 3-hit sword combos, and sync your hero chronicle locally and to the cloud.</string>
+    <string name="chip_3d_combat">3D Sword Combat</string>
+    <string name="chip_dual_save">Cloud + Local Save</string>
+    <string name="checking_hero_chronicle">Awakening your hero chronicle…</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="loading_realm">Entering Aethelgard…</string>
+    <string name="hud_sprint">SPRINT</string>
+    <string name="hud_slash">SLASH</string>
+    <string name="sanctuary_chronicle">Hero Chronicle</string>
+    <string name="sync_cloud_synced">Cloud &amp; Device Synced</string>
+    <string name="sync_in_progress">Syncing Chronicle…</string>
+    <string name="sync_local_cached">Saved on Device</string>
+    <string name="camera_sensitivity">Camera Look Sensitivity</string>
+    <string name="save_now">Save Now</string>
+    <string name="shrine_recall">Shrine Recall</string>
+    <string name="recent_victories">Recent Combat Victories</string>
+    <string name="empty_combat_logs">Defeat Slimes, Goblins, or the Rune Guardian to record your deeds.</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="cd_sanctuary_backdrop">Stylized fantasy valley backdrop</string>
+    <string name="cd_jump">Jump</string>
+    <string name="cd_dodge">Dodge Roll</string>
+    <string name="cd_guard">Shield Guard</string>
+    <string name="cd_sword_attack">Sword Attack</string>
+    <string name="cd_pause_menu">Open Hero Chronicle Menu</string>
+    <string name="cd_resume_game">Resume Game</string>
+    <string name="cd_sync_status">Save Sync Status</string>
+</resources>

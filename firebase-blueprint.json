@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "HeroSave": {
+      "title": "HeroSave",
+      "description": "Persistent RPG hero progression, world coordinates, and control settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "heroName": { "type": "string", "description": "Display name of the hero." },
+        "level": { "type": "integer", "description": "Current hero level." },
+        "xp": { "type": "integer", "description": "Current experience points." },
+        "xpToNext": { "type": "integer", "description": "Experience points required for next level." },
+        "hp": { "type": "integer", "description": "Current health points." },
+        "maxHp": { "type": "integer", "description": "Maximum health points." },
+        "mp": { "type": "integer", "description": "Current mana points." },
+        "maxMp": { "type": "integer", "description": "Maximum mana points." },
+        "gold": { "type": "integer", "description": "Collected gold coins." },
+        "enemiesDefeated": { "type": "integer", "description": "Total defeated enemies." },
+        "posX": { "type": "number", "description": "World X coordinate." },
+        "posY": { "type": "number", "description": "World Y coordinate." },
+        "posZ": { "type": "number", "description": "World Z coordinate." },
+        "yaw": { "type": "number", "description": "Hero facing yaw in radians." },
+        "cameraSensitivity": { "type": "number", "description": "Touch look sensitivity multiplier." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last save (FieldValue.serverTimestamp())." }
+      },
+      "required": [
+        "userId",
+        "heroName",
+        "level",
+        "xp",
+        "xpToNext",
+        "hp",
+        "maxHp",
+        "mp",
+        "maxMp",
+        "gold",
+        "enemiesDefeated",
+        "posX",
+        "posY",
+        "posZ",
+        "yaw",
+        "cameraSensitivity",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CombatLog": {
+      "title": "CombatLog",
+      "description": "Immutable milestone log entry recorded when an enemy is defeated.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "enemyType": { "type": "string", "description": "Enemy archetype defeated." },
+        "xpEarned": { "type": "integer", "description": "Experience awarded." },
+        "goldEarned": { "type": "integer", "description": "Gold awarded." },
+        "heroLevelAtKill": { "type": "integer", "description": "Hero level at time of defeat." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of victory (FieldValue.serverTimestamp())." }
+      },
+      "required": [
+        "userId",
+        "enemyType",
+        "xpEarned",
+        "goldEarned",
+        "heroLevelAtKill",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/saves/{saveId}": {
+      "schema": { "$ref": "#/entities/HeroSave" },
+      "description": "User-isolated hero save slot documents."
+    },
+    "/users/{userId}/combatLogs/{logId}": {
+      "schema": { "$ref": "#/entities/CombatLog" },
+      "description": "User-isolated combat milestone log entries."
+    }
+  }
+}

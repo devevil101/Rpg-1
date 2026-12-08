@@ -1,0 +1,6 @@
+{
+  "name": "Aethelgard",
+  "description": "Vibrant stylized 3D fantasy action RPG with OpenGL ES 3.0 rendering, animated Jetpack Compose HUD, sword combat, and dual Room + Firestore persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

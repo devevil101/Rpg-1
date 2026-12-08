@@ -1,0 +1,120 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidHeroSave(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.heroName is string && data.heroName.size() >= 1 && data.heroName.size() <= 30 &&
+             data.level is int && data.level >= 1 && data.level <= 999 &&
+             data.xp is int && data.xp >= 0 && data.xp <= 100000000 &&
+             data.xpToNext is int && data.xpToNext >= 1 && data.xpToNext <= 100000000 &&
+             data.hp is int && data.hp >= 0 && data.hp <= 100000 &&
+             data.maxHp is int && data.maxHp >= 1 && data.maxHp <= 100000 &&
+             data.hp <= data.maxHp &&
+             data.mp is int && data.mp >= 0 && data.mp <= 100000 &&
+             data.maxMp is int && data.maxMp >= 1 && data.maxMp <= 100000 &&
+             data.mp <= data.maxMp &&
+             data.gold is int && data.gold >= 0 && data.gold <= 100000000 &&
+             data.enemiesDefeated is int && data.enemiesDefeated >= 0 && data.enemiesDefeated <= 100000000 &&
+             data.posX is number && data.posX >= -500 && data.posX <= 500 &&
+             data.posY is number && data.posY >= -100 && data.posY <= 500 &&
+             data.posZ is number && data.posZ >= -500 && data.posZ <= 500 &&
+             data.yaw is number && data.yaw >= -100 && data.yaw <= 100 &&
+             data.cameraSensitivity is number && data.cameraSensitivity >= 0.2 && data.cameraSensitivity <= 3.0;
+    }
+
+    function isValidCombatLog(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.enemyType is string && data.enemyType.size() >= 1 && data.enemyType.size() <= 30 &&
+             data.xpEarned is int && data.xpEarned >= 0 && data.xpEarned <= 100000 &&
+             data.goldEarned is int && data.goldEarned >= 0 && data.goldEarned <= 100000 &&
+             data.heroLevelAtKill is int && data.heroLevelAtKill >= 1 && data.heroLevelAtKill <= 999;
+    }
+
+    match /users/{userId}/saves/{saveId} {
+      allow get: if isSignedIn() && request.auth.uid == userId && isValidId(saveId);
+      allow list: if isSignedIn() && request.auth.uid == userId;
+
+      allow create: if isSignedIn() &&
+                       request.auth.uid == userId &&
+                       isValidId(saveId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'userId', 'heroName', 'level', 'xp', 'xpToNext',
+                         'hp', 'maxHp', 'mp', 'maxMp', 'gold', 'enemiesDefeated',
+                         'posX', 'posY', 'posZ', 'yaw', 'cameraSensitivity',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'heroName', 'level', 'xp', 'xpToNext',
+                         'hp', 'maxHp', 'mp', 'maxMp', 'gold', 'enemiesDefeated',
+                         'posX', 'posY', 'posZ', 'yaw', 'cameraSensitivity',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       isValidHeroSave(incoming());
+
+      allow update: if isSignedIn() &&
+                       request.auth.uid == userId &&
+                       isValidId(saveId) &&
+                       isValidHeroSave(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'heroName', 'level', 'xp', 'xpToNext',
+                         'hp', 'maxHp', 'mp', 'maxMp', 'gold', 'enemiesDefeated',
+                         'posX', 'posY', 'posZ', 'yaw', 'cameraSensitivity',
+                         'updatedAt'
+                       ]);
+
+      allow delete: if isSignedIn() && request.auth.uid == userId && isValidId(saveId);
+    }
+
+    match /users/{userId}/combatLogs/{logId} {
+      allow get: if isSignedIn() && request.auth.uid == userId && isValidId(logId);
+      allow list: if isSignedIn() && request.auth.uid == userId;
+
+      allow create: if isSignedIn() &&
+                       request.auth.uid == userId &&
+                       isValidId(logId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'userId', 'enemyType', 'xpEarned', 'goldEarned', 'heroLevelAtKill', 'createdAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'enemyType', 'xpEarned', 'goldEarned', 'heroLevelAtKill', 'createdAt'
+                       ]) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       isValidCombatLog(incoming());
+
+      allow update: if false;
+      allow delete: if isSignedIn() && request.auth.uid == userId && isValidId(logId);
+    }
+  }
+}
